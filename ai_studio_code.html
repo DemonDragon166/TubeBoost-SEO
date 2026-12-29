@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TubeBoost SEO — Free YouTube SEO Dashboard</title>
+  <style>
+    :root {
+      --bg: #080c16;
+      --card: #111827;
+      --input: #0b1120;
+      --border: rgba(148, 163, 184, 0.15);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --soft: #cbd5e1;
+      --purple: #8b5cf6;
+      --blue: #3b82f6;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --grad: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+      --grad-soft: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(59, 130, 246, 0.16));
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(139, 92, 246, 0.16) 0%, transparent 36%),
+        radial-gradient(circle at 90% 12%, rgba(59, 130, 246, 0.14) 0%, transparent 36%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--grad);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-free {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      text-transform: uppercase;
+    }
+
+    .brand p { font-size: 0.84rem; color: var(--muted); }
+
+    .local-pill {
+      font-size: 0.76rem;
+      color: var(--soft);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 8px var(--blue);
+    }
+
+    /* Grid */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    .sticky-panel { position: sticky; top: 16px; }
+    @media (max-width: 900px) { .sticky-panel { position: static; } }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--grad-soft);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      color: #c4b5fd;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .group { margin-bottom: 16px; }
+
+    label.field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--soft);
+      margin-bottom: 8px;
+    }
+
+    textarea.topic-box {
+      width: 100%;
+      min-height: 86px;
+      resize: vertical;
+      background: var(--input);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      padding: 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    textarea.topic-box:focus {
+      outline: none;
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: #fca5a5;
+    }
+
+    .samples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--soft);
+      font-size: 0.74rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+
+    .chip:hover {
+      border-color: var(--purple);
+      background: rgba(139, 92, 246, 0.16);
+      color: #fff;
+    }
+
+    .seg-grid { display: grid; gap: 8px; }
+    .seg-2 { grid-template-columns: 1fr 1fr; }
+    .seg-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .seg-btn {
+      background: var(--input);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      padding: 10px 6px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: 0.16s;
+    }
+
+    .seg-btn small { font-size: 0.69rem; font-weight: 400; opacity: 0.85; }
+    .seg-btn:hover { border-color: rgba(139, 92, 246, 0.5); color: var(--text); }
+
+    .seg-btn.active {
+      background: var(--grad-soft);
+      border-color: var(--purple);
+      color: #fff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--grad);
+      color: #fff;
+      border: none;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-sec {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--soft);
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+
+    .btn-sec:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(148, 163, 184, 0.35);
+      color: #fff;
+    }
+
+    .tip-box {
+      margin-top: 14px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.24);
+      font-size: 0.77rem;
+      color: #bfdbfe;
+    }
+
+    /* Results */
+    .results-col { display: flex; flex-direction: column; gap: 16px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+    }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.15);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #ddd6fe;
+    }
+
+    .pill.blue {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: #bfdbfe;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--soft);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.16s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--blue);
+      background: rgba(59, 130, 246, 0.16);
+      color: #fff;
+    }
+
+    .copy-btn.copied {
+      border-color: var(--green);
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    .copy-btn.primary {
+      background: var(--grad);
+      border: none;
+      color: #fff;
+      padding: 8px 14px;
+    }
+
+    .list-stack { display: flex; flex-direction: column; gap: 10px; }
+
+    .item-row {
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-row:hover { border-color: rgba(139, 92, 246, 0.38); }
+
+    .item-text {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .item-meta {
+      margin-top: 4px;
+      font-size: 0.73rem;
+      color: var(--muted);
+      display: flex;
+      gap: 10px;
+    }
+
+    .ok { color: #34d399; }
+    .warn { color: #fbbf24; }
+
+    textarea.desc-area {
+      width: 100%;
+      min-height: 220px;
+      resize: vertical;
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--soft);
+      padding: 13px;
+      font-family: inherit;
+      font-size: 0.87rem;
+      line-height: 1.65;
+    }
+
+    textarea.desc-area:focus { outline: none; border-color: var(--purple); }
+
+    .sub-block { margin-bottom: 16px; }
+    .sub-block:last-child { margin-bottom: 0; }
+
+    .sub-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .sub-title { font-size: 0.84rem; font-weight: 600; color: var(--soft); }
+    .meter { font-size: 0.74rem; color: var(--muted); }
+
+    .cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 12px;
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.79rem;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: rgba(139, 92, 246, 0.13);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      color: #e9d5ff;
+    }
+
+    .tag-pill.hash {
+      background: rgba(59, 130, 246, 0.13);
+      border-color: rgba(59, 130, 246, 0.3);
+      color: #dbeafe;
+    }
+
+    .tag-del {
+      background: none;
+      border: none;
+      color: inherit;
+      opacity: 0.65;
+      cursor: pointer;
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .tag-del:hover { opacity: 1; color: #f87171; }
+
+    /* Thumbnails */
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .thumb-card {
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .thumb-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--grad);
+    }
+
+    .thumb-hook {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+
+    .thumb-note { font-size: 0.74rem; color: var(--muted); }
+
+    .thumb-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 26px;
+      padding: 0 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.22s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">TB</div>
+        <div>
+          <h1>TubeBoost SEO <span class="badge-free">100% Free</span></h1>
+          <p>Simple YouTube Title, Description, Tags & Thumbnail Helper for Creators</p>
+        </div>
+      </div>
+      <div class="local-pill">
+        <span class="dot"></span>
+        <span>Built-in Offline SEO Templates • No Login Needed</span>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <!-- Left Input Panel -->
+      <section class="card sticky-panel">
+        <div class="card-head">
+          <div class="card-title"><span class="step">1</span> Video Setup</div>
+        </div>
+
+        <div class="group">
+          <label class="field-label" for="topicInput">Enter your YouTube video topic</label>
+          <textarea id="topicInput" class="topic-box" placeholder="e.g., YouTube channel grow kaise kare, Budget 5G phone under 15000, Paneer Butter Masala recipe..."></textarea>
+          <div id="topicError" class="error-msg">Please enter a video topic first!</div>
+
+          <div class="samples">
+            <button type="button" class="chip" data-sample="YouTube Shorts viral kaise kare">Shorts Viral Tips</button>
+            <button type="button" class="chip" data-sample="Best 5G phone under 15000">Budget 5G Phone</button>
+            <button type="button" class="chip" data-sample="Paneer butter masala ghar par kaise banaye">Paneer Recipe</button>
+            <button type="button" class="chip" data-sample="Students ke liye best study time table">Study Tips</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <label class="field-label">Video Type</label>
+          <div class="seg-grid seg-2" id="typeGroup">
+            <button type="button" class="seg-btn active" data-type="long">
+              <span>🎬 Long Video</span>
+              <small>Standard 16:9</small>
+            </button>
+            <button type="button" class="seg-btn" data-type="shorts">
+              <span>⚡ Shorts</span>
+              <small>Vertical &lt; 60s</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="group">
+          <label class="field-label">Language</label>
+          <div class="seg-grid seg-3" id="langGroup">
+            <button type="button" class="seg-btn active" data-lang="hinglish">
+              <span>Hinglish</span>
+              <small>Mix Hindi+Eng</small>
+            </button>
+            <button type="button" class="seg-btn" data-lang="hindi">
+              <span>हिंदी</span>
+              <small>Pure Hindi</small>
+            </button>
+            <button type="button" class="seg-btn" data-lang="english">
+              <span>English</span>
+              <small>Global</small>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" id="generateBtn" class="btn-primary">✨ Generate SEO Pack</button>
+
+        <div class="btn-row">
+          <button type="button" id="shuffleBtn" class="btn-sec">🔄 Shuffle Ideas</button>
+          <button type="button" id="clearBtn" class="btn-sec">🗑️ Clear Topic</button>
+        </div>
+
+        <div class="tip-box">
+          <strong>Beginner Tip:</strong> Keep your main keyword near the start of your title, and use 3–5 focused hashtags in your description. You can click any tag below to remove it before copying.
+        </div>
+      </section>
+
+      <!-- Right Output Panel -->
+      <section class="results-col">
+        <div class="card toolbar">
+          <div class="badges">
+            <span class="pill" id="badgeType">Long Video</span>
+            <span class="pill blue" id="badgeLang">Hinglish</span>
+            <span class="pill" id="badgeNiche">General</span>
+          </div>
+          <button type="button" id="copyAllPackBtn" class="copy-btn primary">📋 Copy Full SEO Pack</button>
+        </div>
+
+        <!-- 5 Titles -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="step">2</span> 5 Catchy YouTube Titles</div>
+            <button type="button" id="copyAllTitlesBtn" class="copy-btn">📋 Copy All Titles</button>
+          </div>
+          <div class="list-stack" id="titlesContainer"></div>
+        </div>
+
+        <!-- SEO Description -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="step">3</span> SEO-Friendly Description</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="meter" id="descCharCount">0 chars</span>
+              <button type="button" id="copyDescBtn" class="copy-btn">📋 Copy Description</button>
+            </div>
+          </div>
+          <textarea id="descOutput" class="desc-area"></textarea>
+        </div>
+
+        <!-- Tags & Hashtags -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="step">4</span> Relevant Tags & Hashtags</div>
+          </div>
+
+          <div class="sub-block">
+            <div class="sub-head">
+              <span class="sub-title">YouTube Video Tags (click × to remove)</span>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="meter" id="tagMeter">0 / 500 chars</span>
+                <button type="button" id="copyTagsBtn" class="copy-btn">📋 Copy Tags</button>
+              </div>
+            </div>
+            <div class="cloud" id="tagsCloud"></div>
+          </div>
+
+          <div class="sub-block">
+            <div class="sub-head">
+              <span class="sub-title">Hashtags (for Title / Description)</span>
+              <button type="button" id="copyHashtagsBtn" class="copy-btn">📋 Copy Hashtags</button>
+            </div>
+            <div class="cloud" id="hashtagsCloud"></div>
+          </div>
+        </div>
+
+        <!-- 5 Thumbnail Ideas -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="step">5</span> 5 Thumbnail Text Ideas</div>
+            <button type="button" id="copyAllThumbsBtn" class="copy-btn">📋 Copy All Ideas</button>
+          </div>
+          <div class="thumb-grid" id="thumbsContainer"></div>
+        </div>
+      </section>
+    </main>
+
+    <p class="footer-note">
+      Note: TubeBoost SEO generates suggestions locally in your browser using creator-friendly templates. It does not fetch live YouTube search volume or competitor data.
+    </p>
+  </div>
+
+  <div id="toast" class="toast">Copied to clipboard!</div>
+
+  <script>
+    (function () {
+      const state = {
+        topic: "YouTube Shorts viral kaise kare",
+        type: "long",
+        lang: "hinglish",
+        seed: 0,
+        titles: [],
+        tags: [],
+        hashtags: [],
+        thumbs: []
+      };
+
+      const year = new Date().getFullYear();
+
+      // DOM elements
+      const topicInput = document.getElementById("topicInput");
+      const topicError = document.getElementById("topicError");
+      const titlesContainer = document.getElementById("titlesContainer");
+      const descOutput = document.getElementById("descOutput");
+      const descCharCount = document.getElementById("descCharCount");
+      const tagsCloud = document.getElementById("tagsCloud");
+      const hashtagsCloud = document.getElementById("hashtagsCloud");
+      const tagMeter = document.getElementById("tagMeter");
+      const thumbsContainer = document.getElementById("thumbsContainer");
+      const badgeType = document.getElementById("badgeType");
+      const badgeLang = document.getElementById("badgeLang");
+      const badgeNiche = document.getElementById("badgeNiche");
+      const toast = document.getElementById("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+      }
+
+      async function copyText(text, btnEl) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const tmp = document.createElement("textarea");
+            tmp.value = text;
+            tmp.style.position = "fixed";
+            tmp.style.opacity = "0";
+            document.body.appendChild(tmp);
+            tmp.focus();
+            tmp.select();
+            document.execCommand("copy");
+            document.body.removeChild(tmp);
+          }
+          if (btnEl) {
+            const oldText = btnEl.innerHTML;
+            btnEl.classList.add("copied");
+            btnEl.innerHTML = "✅ Copied!";
+            setTimeout(() => {
+              btnEl.classList.remove("copied");
+              btnEl.innerHTML = oldText;
+            }, 1400);
+          }
+          showToast("Copied to clipboard!");
+        } catch (err) {
+          showToast("Could not copy. Please select and copy manually.");
+        }
+      }
+
+      function detectNiche(topic) {
+        const t = topic.toLowerCase();
+        if (/youtube|channel|shorts|views|subscriber|monetiz|video edit|thumbnail|seo/.test(t)) return "YouTube Growth";
+        if (/phone|mobile|laptop|5g|app|ai|tech|review|camera|earbuds|pc|software/.test(t)) return "Tech & Gadgets";
+        if (/recipe|khana|paneer|maggi|biryani|cake|cook|kitchen|chai|food|nashta/.test(t)) return "Cooking & Food";
+        if (/study|exam|maths|upsc|neet|jee|class|student|notes|padhai|english seekh/.test(t)) return "Education & Study";
+        if (/paise|earn|money|invest|sip|stock|mutual fund|business|income|finance/.test(t)) return "Finance & Earning";
+        if (/game|bgmi|free fire|gta|minecraft|valorant|gaming|headshot/.test(t)) return "Gaming";
+        if (/gym|weight|fitness|workout|diet|yoga|health|fat loss/.test(t)) return "Fitness & Health";
+        if (/vlog|travel|trip|daily|tour|village|life/.test(t)) return "Vlog & Lifestyle";
+        return "Creator Tutorial";
+      }
+
+      function cleanTopic(raw) {
+        return raw.trim().replace(/\s+/g, " ");
+      }
+
+      function toTitleCase(str) {
+        return str.replace(/\w\S*/g, (w) => w.charAt(0).toUpperCase() + w.slice(1));
+      }
+
+      function makeHashtagSlug(text) {
+        return text
+          .replace(/[^\p{L}\p{N}\s]/gu, "")
+          .trim()
+          .split(/\s+/)
+          .slice(0, 3)
+          .join("");
+      }
+
+      function pickRotated(arr, count, seed) {
+        const out = [];
+        for (let i = 0; i < count; i++) {
+          out.push(arr[(i + seed) % arr.length]);
+        }
+        return out;
+      }
+
+      function buildTitles(topic, type, lang, seed) {
+        const shortTopic = topic.length > 44 ? topic.slice(0, 44).trim() + "..." : topic;
+        const capTopic = toTitleCase(shortTopic);
+
+        const pools = {
+          hinglish: {
+            long: [
+              `${capTopic} | Step-by-Step Complete Guide (${year})`,
+              `${capTopic} Kaise Kare? Aasan Tarika Beginners Ke Liye`,
+              `Yeh Galti Mat Karna! ${capTopic} Ki Poori Sachai`,
+              `${capTopic}: 5 Pro Tips Jo Koi Nahi Batata`,
+              `Sirf 10 Minute Mein Seekho: ${capTopic} Full Tutorial`,
+              `${capTopic} Karne Ka Sabse Best & Free Tarika`,
+              `Beginners Guide: ${capTopic} A to Z Explained in Hindi`
+            ],
+            shorts: [
+              `${capTopic} Sirf 30 Second Mein! 🔥 #shorts`,
+              `99% Log Yeh Nahi Jaante! ${capTopic} #shorts`,
+              `${capTopic} Ka Sabse Easy Trick 🤯 #youtubeshorts`,
+              `Wait For End! ${capTopic} Live Result #shorts`,
+              `Stop Scrolling! ${capTopic} Hack (${year}) #shorts`,
+              `${capTopic} Karne Ka Secret Formula ⚡ #shorts`
+            ]
+          },
+          hindi: {
+            long: [
+              `${shortTopic} — पूरी जानकारी आसान भाषा में (${year})`,
+              `${shortTopic} कैसे करें? शुरू से अंत तक पूरा वीडियो`,
+              `ये 5 गलतियाँ कभी मत करना! ${shortTopic}`,
+              `सिर्फ 10 मिनट में सीखें: ${shortTopic} का सबसे आसान तरीका`,
+              `${shortTopic}: हर नए क्रिएटर के लिए ज़रूरी टिप्स`,
+              `${shortTopic} करने का सही और असरदार तरीका`
+            ],
+            shorts: [
+              `${shortTopic} सिर्फ 30 सेकंड में सीखें! 🔥 #shorts`,
+              `99% लोग यह तरीका नहीं जानते! ${shortTopic} #shorts`,
+              `${shortTopic} की सबसे कमाल की ट्रिक 🤯 #youtubeshorts`,
+              `आख़िर तक ज़रूर देखें! ${shortTopic} #shorts`,
+              `कमाल का हैक: ${shortTopic} ⚡ #shorts`
+            ]
+          },
+          english: {
+            long: [
+              `${capTopic} — Complete Beginner's Guide (${year})`,
+              `How to Master ${capTopic} (Step-by-Step Tutorial)`,
+              `Stop Making This Mistake! ${capTopic} Explained`,
+              `5 Proven Secrets for ${capTopic} That Actually Work`,
+              `${capTopic} Made Simple: Everything You Need to Know`,
+              `The Ultimate ${capTopic} Strategy for Beginners`
+            ],
+            shorts: [
+              `${capTopic} in 30 Seconds! 🔥 #shorts`,
+              `99% People Miss This! ${capTopic} #shorts`,
+              `The Easiest Hack for ${capTopic} 🤯 #youtubeshorts`,
+              `Wait Till The End! ${capTopic} #shorts`,
+              `Try This ${capTopic} Trick Today ⚡ #shorts`
+            ]
+          }
+        };
+
+        return pickRotated(pools[lang][type], 5, seed);
+      }
+
+      function buildDescription(topic, type, lang, niche, hashtags) {
+        const hashLine = hashtags.slice(0, 4).join(" ");
+
+        if (lang === "hinglish") {
+          if (type === "shorts") {
+            return [
+              `Is Short video mein humne "${topic}" ke baare mein sabse asaan aur kaam aane wali trick batayi hai.`,
+              ``,
+              `Agar aapko yeh ${niche} tip pasand aayi toh video ko LIKE karein aur roz aise hi kaam ke Shorts dekhne ke liye channel ko SUBSCRIBE zaroor karein!`,
+              ``,
+              `👇 Comment mein batayein aapka agla topic kya hona chahiye?`,
+              ``,
+              `${hashLine} #shorts #youtubeshorts`
+            ].join("\n");
+          }
+          return [
+            `Aaj ke is video mein hum detail mein seekhenge: ${topic} (${year}). Agar aap beginner hain toh yeh step-by-step guide aapke liye bahut helpful hogi.`,
+            ``,
+            `📌 Is Video Mein Aap Seekhenge:`,
+            `✅ ${topic} ki sahi shuruat kaise karein`,
+            `✅ Sabse common galtiyan jo aapko avoid karni hain`,
+            `✅ Practical tips jo real results deti hain`,
+            ``,
+            `⏱️ Video Chapters (Timestamps):`,
+            `00:00 - Intro & Overview`,
+            `00:45 - Main Topic Explained`,
+            `03:20 - Pro Tips & Common Mistakes`,
+            `06:10 - Final Conclusion`,
+            ``,
+            `💬 Apna sawaal comment box mein zaroor poochein!`,
+            `👍 Video helpful laga ho toh LIKE, SHARE aur SUBSCRIBE karna na bhulein.`,
+            ``,
+            `${hashLine}`
+          ].join("\n");
+        }
+
+        if (lang === "hindi") {
+          if (type === "shorts") {
+            return [
+              `इस शॉर्ट वीडियो में हमने "${topic}" से जुड़ी सबसे आसान और उपयोगी जानकारी दी है।`,
+              ``,
+              `अगर आपको यह ${niche} वीडियो पसंद आया तो वीडियो को LIKE करें और रोज़ ऐसी ही जानकारी के लिए चैनल को SUBSCRIBE ज़रूर करें!`,
+              ``,
+              `👇 कमेंट में बताएं कि अगला वीडियो किस टॉपिक पर चाहिए?`,
+              ``,
+              `${hashLine} #shorts #youtubeshorts`
+            ].join("\n");
+          }
+          return [
+            `नमस्ते दोस्तों! आज के इस वीडियो में हम विस्तार से जानेंगे: ${topic} (${year})। अगर आप शुरुआत कर रहे हैं, तो यह गाइड आपके लिए बहुत उपयोगी साबित होगी।`,
+            ``,
+            `📌 इस वीडियो के मुख्य बिंदु:`,
+            `✅ ${topic} की सही शुरुआत कैसे करें`,
+            `✅ वे आम गलतियाँ जिनसे आपको बचना चाहिए`,
+            `✅ आसान और असरदार टिप्स`,
+            ``,
+            `⏱️ वीडियो के भाग (Timestamps):`,
+            `00:00 - परिचय (Intro)`,
+            `00:50 - मुख्य विषय की पूरी जानकारी`,
+            `03:30 - ज़रूरी टिप्स और सावधानियाँ`,
+            `06:00 - निष्कर्ष (Conclusion)`,
+            ``,
+            `💬 आपका कोई भी सवाल हो तो कमेंट में ज़रूर लिखें।`,
+            `👍 वीडियो अच्छा लगा हो तो LIKE, SHARE और SUBSCRIBE करना न भूलें!`,
+            ``,
+            `${hashLine}`
+          ].join("\n");
+        }
+
+        // English
+        if (type === "shorts") {
+          return [
+            `In this quick YouTube Short, learn the easiest tip for "${topic}".`,
+            ``,
+            `Hit LIKE if this ${niche} tip helped you, and SUBSCRIBE for daily bite-sized tips!`,
+            ``,
+            `👇 Comment your questions below!`,
+            ``,
+            `${hashLine} #shorts #youtubeshorts`
+          ].join("\n");
+        }
+        return [
+          `In this video, we break down "${topic}" (${year}) in a simple, beginner-friendly way so you can apply it right away.`,
+          ``,
+          `📌 What You Will Learn:`,
+          `✅ How to get started with ${topic}`,
+          `✅ Common beginner mistakes to avoid`,
+          `✅ Actionable tips for better results`,
+          ``,
+          `⏱️ Timestamps:`,
+          `00:00 - Introduction`,
+          `00:45 - Step-by-Step Guide`,
+          `03:30 - Pro Tips & Mistakes`,
+          `06:15 - Summary & Next Steps`,
+          ``,
+          `💬 Drop your questions in the comments!`,
+          `👍 Like, Share & Subscribe for more helpful videos.`,
+          ``,
+          `${hashLine}`
+        ].join("\n");
+      }
+
+      function buildTags(topic, type, lang, niche) {
+        const base = topic.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, "").trim();
+        const words = base.split(/\s+/).filter(Boolean);
+        const shortBase = words.slice(0, 4).join(" ");
+
+        const list = [
+          base,
+          `${shortBase} ${year}`,
+          `${shortBase} tutorial`
+        ];
+
+        if (lang === "hinglish") {
+          list.push(
+            `${shortBase} kaise kare`,
+            `${shortBase} in hindi`,
+            `${shortBase} tips`,
+            `${shortBase} for beginners`,
+            `${niche.toLowerCase()} hindi`
+          );
+        } else if (lang === "hindi") {
+          list.push(
+            `${shortBase} हिंदी में`,
+            `${shortBase} कैसे करें`,
+            `${shortBase} टिप्स`,
+            `${niche.toLowerCase()} वीडियो`
+          );
+        } else {
+          list.push(
+            `how to ${shortBase}`,
+            `${shortBase} guide`,
+            `${shortBase} for beginners`,
+            `best ${shortBase} tips`,
+            `${niche.toLowerCase()} tips`
+          );
+        }
+
+        if (type === "shorts") {
+          list.push("youtube shorts", "shorts video", `${shortBase} shorts`, "viral shorts");
+        } else {
+          list.push("full tutorial", "step by step guide");
+        }
+
+        // Deduplicate & keep within 500 chars total
+        const unique = [];
+        let totalLen = 0;
+        for (const item of list) {
+          const clean = item.trim();
+          if (!clean || unique.includes(clean)) continue;
+          const addedLen = clean.length + (unique.length > 0 ? 2 : 0);
+          if (totalLen + addedLen <= 490) {
+            unique.push(clean);
+            totalLen += addedLen;
+          }
+        }
+        return unique;
+      }
+
+      function buildHashtags(topic, type, lang, niche) {
+        const slug = makeHashtagSlug(topic) || "YouTubeTips";
+        const nicheSlug = niche.replace(/[^a-zA-Z0-9]/g, "");
+        const tags = [`#${slug}`, `#${nicheSlug}`];
+
+        if (type === "shorts") {
+          tags.push("#Shorts", "#YouTubeShorts", "#ViralShorts");
+        } else {
+          tags.push("#YouTube", "#Tutorial");
+        }
+
+        if (lang === "hinglish") {
+          tags.push("#HindiTech", "#IndianCreators", "#Hinglish");
+        } else if (lang === "hindi") {
+          tags.push("#हिंदी", "#HindiVideo", "#CreatorsIndia");
+        } else {
+          tags.push("#YouTubeTips", "#BeginnersGuide");
+        }
+
+        return [...new Set(tags)].slice(0, 7);
+      }
+
+      function buildThumbnails(topic, type, lang, seed) {
+        const shortWord = topic.split(/\s+/).slice(0, 3).join(" ").toUpperCase();
+
+        const pools = {
+          hinglish: [
+            { text: "100% REAL TRICK 🔥", note: "Bold Yellow text + Black outline" },
+            { text: "YEH GALTI MAT KARNA ❌", note: "Red highlight box + shocked face" },
+            { text: `${shortWord} SECRET!`, note: "White text + Purple glow" },
+            { text: "SIRF 5 MINUTE MEIN ⚡", note: "Bright Green badge + timer icon" },
+            { text: "BEGINNERS MUST WATCH", note: "Blue gradient strip + arrow" },
+            { text: "PEHLE VS ABHI 👀", note: "Split before/after comparison" }
+          ],
+          hindi: [
+            { text: "सबसे आसान तरीका 🔥", note: "पीला बोल्ड टेक्स्ट + काला बॉर्डर" },
+            { text: "ये गलती न करें ❌", note: "लाल हाइलाइट + बड़ा तीर (Arrow)" },
+            { text: "100% काम की ट्रिक ⚡", note: "हरा बैज + साफ चेहरा" },
+            { text: "सिर्फ 5 मिनट में!", note: "नीला बैकग्राउंड + सफेद टेक्स्ट" },
+            { text: "पूरा सच जानें 👀", note: "कंट्रास्ट इमेज + बड़ा फ़ॉन्ट" },
+            { text: "शुरुआत से सीखें ✅", note: "सिंपल 3-शब्द लेआउट" }
+          ],
+          english: [
+            { text: "STOP DOING THIS! ❌", note: "Red warning bar + arrow" },
+            { text: "EASY 5-MIN HACK ⚡", note: "Bright Yellow text + dark bg" },
+            { text: `${shortWord} SECRETS`, note: "High-contrast White + Purple" },
+            { text: "100% IT WORKS 🔥", note: "Green badge + clean result" },
+            { text: "BEFORE VS AFTER 👀", note: "Split-screen comparison" },
+            { text: "BEGINNER GUIDE ✅", note: "Clean blue strip + 3 words max" }
+          ]
+        };
+
+        return pickRotated(pools[lang], 5, seed);
+      }
+
+      function renderTitles() {
+        titlesContainer.innerHTML = "";
+        state.titles.forEach((title, idx) => {
+          const len = title.length;
+          const isGood = len <= 70;
+          const row = document.createElement("div");
+          row.className = "item-row";
+          row.innerHTML = `
+            <div>
+              <div class="item-text">${idx + 1}. ${escapeHtml(title)}</div>
+              <div class="item-meta">
+                <span class="${isGood ? "ok" : "warn"}">${len} chars ${isGood ? "(Optimal)" : "(A bit long)"}</span>
+              </div>
+            </div>
+            <button type="button" class="copy-btn">📋 Copy</button>
+          `;
+          row.querySelector("button").addEventListener("click", (e) => copyText(title, e.currentTarget));
+          titlesContainer.appendChild(row);
+        });
+      }
+
+      function renderTags() {
+        tagsCloud.innerHTML = "";
+        state.tags.forEach((tag, index) => {
+          const pill = document.createElement("span");
+          pill.className = "tag-pill";
+          pill.innerHTML = `<span>${escapeHtml(tag)}</span><button type="button" class="tag-del" title="Remove tag">×</button>`;
+          pill.querySelector(".tag-del").addEventListener("click", () => {
+            state.tags.splice(index, 1);
+            renderTags();
+          });
+          tagsCloud.appendChild(pill);
+        });
+
+        const joined = state.tags.join(", ");
+        const len = joined.length;
+        tagMeter.textContent = `${len} / 500 chars`;
+        tagMeter.className = "meter " + (len <= 500 ? "ok" : "warn");
+      }
+
+      function renderHashtags() {
+        hashtagsCloud.innerHTML = "";
+        state.hashtags.forEach((tag, index) => {
+          const pill = document.createElement("span");
+          pill.className = "tag-pill hash";
+          pill.innerHTML = `<span>${escapeHtml(tag)}</span><button type="button" class="tag-del" title="Remove hashtag">×</button>`;
+          pill.querySelector(".tag-del").addEventListener("click", () => {
+            state.hashtags.splice(index, 1);
+            renderHashtags();
+          });
+          hashtagsCloud.appendChild(pill);
+        });
+      }
+
+      function renderThumbnails() {
+        thumbsContainer.innerHTML = "";
+        state.thumbs.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "thumb-card";
+          card.innerHTML = `
+            <div>
+              <div class="thumb-hook">${escapeHtml(item.text)}</div>
+              <div class="thumb-note">${escapeHtml(item.note)}</div>
+            </div>
+            <div class="thumb-foot">
+              <span class="meter">${item.text.split(/\s+/).length} words</span>
+              <button type="button" class="copy-btn">📋 Copy</button>
+            </div>
+          `;
+          card.querySelector("button").addEventListener("click", (e) => copyText(item.text, e.currentTarget));
+          thumbsContainer.appendChild(card);
+        });
+      }
+
+      function updateDescCount() {
+        descCharCount.textContent = `${descOutput.value.length} chars`;
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function generateAll() {
+        const cleaned = cleanTopic(topicInput.value);
+        if (!cleaned) {
+          topicError.style.display = "block";
+          topicInput.focus();
+          return;
+        }
+        topicError.style.display = "none";
+        state.topic = cleaned;
+
+        const niche = detectNiche(cleaned);
+        state.titles = buildTitles(cleaned, state.type, state.lang, state.seed);
+        state.hashtags = buildHashtags(cleaned, state.type, state.lang, niche);
+        state.tags = buildTags(cleaned, state.type, state.lang, niche);
+        state.thumbs = buildThumbnails(cleaned, state.type, state.lang, state.seed);
+
+        descOutput.value = buildDescription(cleaned, state.type, state.lang, niche, state.hashtags);
+        updateDescCount();
+
+        badgeType.textContent = state.type === "shorts" ? "⚡ Shorts" : "🎬 Long Video";
+        badgeLang.textContent = state.lang === "hindi" ? "हिंदी (Hindi)" : state.lang === "hinglish" ? "Hinglish" : "English";
+        badgeNiche.textContent = niche;
+
+        renderTitles();
+        renderTags();
+        renderHashtags();
+        renderThumbnails();
+      }
+
+      // Event Listeners
+      document.querySelectorAll("#typeGroup .seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#typeGroup .seg-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.type = btn.dataset.type;
+          generateAll();
+        });
+      });
+
+      document.querySelectorAll("#langGroup .seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#langGroup .seg-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.lang = btn.dataset.lang;
+          generateAll();
+        });
+      });
+
+      document.querySelectorAll(".chip[data-sample]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          topicInput.value = chip.dataset.sample;
+          generateAll();
+        });
+      });
+
+      document.getElementById("generateBtn").addEventListener("click", () => {
+        generateAll();
+        showToast("SEO Pack updated!");
+      });
+
+      document.getElementById("shuffleBtn").addEventListener("click", () => {
+        state.seed += 1;
+        generateAll();
+        showToast("Generated fresh variations!");
+      });
+
+      document.getElementById("clearBtn").addEventListener("click", () => {
+        topicInput.value = "";
+        topicError.style.display = "none";
+        topicInput.focus();
+      });
+
+      descOutput.addEventListener("input", updateDescCount);
+
+      document.getElementById("copyAllTitlesBtn").addEventListener("click", (e) => {
+        copyText(state.titles.map((t, i) => `${i + 1}. ${t}`).join("\n"), e.currentTarget);
+      });
+
+      document.getElementById("copyDescBtn").addEventListener("click", (e) => {
+        copyText(descOutput.value, e.currentTarget);
+      });
+
+      document.getElementById("copyTagsBtn").addEventListener("click", (e) => {
+        copyText(state.tags.join(", "), e.currentTarget);
+      });
+
+      document.getElementById("copyHashtagsBtn").addEventListener("click", (e) => {
+        copyText(state.hashtags.join(" "), e.currentTarget);
+      });
+
+      document.getElementById("copyAllThumbsBtn").addEventListener("click", (e) => {
+        copyText(state.thumbs.map((t, i) => `${i + 1}. ${t.text}`).join("\n"), e.currentTarget);
+      });
+
+      document.getElementById("copyAllPackBtn").addEventListener("click", (e) => {
+        const pack = [
+          `=== TUBEBOOST SEO PACK ===`,
+          `Topic: ${state.topic}`,
+          `Format: ${state.type.toUpperCase()} | Language: ${state.lang.toUpperCase()}`,
+          ``,
+          `--- 5 TITLES ---`,
+          ...state.titles.map((t, i) => `${i + 1}. ${t}`),
+          ``,
+          `--- DESCRIPTION ---`,
+          descOutput.value,
+          ``,
+          `--- TAGS ---`,
+          state.tags.join(", "),
+          ``,
+          `--- HASHTAGS ---`,
+          state.hashtags.join(" "),
+          ``,
+          `--- THUMBNAIL TEXT IDEAS ---`,
+          ...state.thumbs.map((t, i) => `${i + 1}. ${t.text} (${t.note})`)
+        ].join("\n");
+        copyText(pack, e.currentTarget);
+      });
+
+      // Initialize on load
+      topicInput.value = state.topic;
+      generateAll();
+    })();
+  </script>
+</body>
+</html>
